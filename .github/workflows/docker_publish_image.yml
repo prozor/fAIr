@@ -27,7 +27,7 @@ env:
   IMAGE_NAME: ${{ github.repository }}
 
 jobs:
-  build-and-push-api-image:
+  build-and-publish-api-image:
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -73,8 +73,8 @@ jobs:
           cache-to: ${{ (github.event_name == 'workflow_dispatch' && github.event.inputs.use_cache == 'false') && '' || 'type=gha,mode=max,scope=api,timeout=20m,ignore-error=true' }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
-  build-and-push-worker-image:
-    needs: build-and-push-api-image
+  build-and-publish-worker-image:
+    needs: build-and-publish-api-image
     runs-on: ubuntu-24.04
     strategy:
       matrix:
@@ -125,9 +125,9 @@ jobs:
           cache-to: ${{ (github.event_name == 'workflow_dispatch' && github.event.inputs.use_cache == 'false') && '' || format('type=gha,mode=min,scope=docker-worker-{0},timeout=20m,ignore-error=true', matrix.build_type) }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
-  build-and-push-offline-predictor-image:
+  build-and-publish-offline-predictor-image:
     runs-on: ubuntu-24.04
-    needs: build-and-push-api-image
+    needs: build-and-publish-api-image
     permissions:
       contents: read
       packages: write
